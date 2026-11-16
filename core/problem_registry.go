@@ -310,6 +310,7 @@ func (r *Registry) GetAllProblems() ([]ProblemLite, error) {
 
 		problems = append(problems, ProblemLite{
 			ID:            p.id,
+			HasAttachment: p.has_attachment,
 			BestScore:     p.best_score.Float64,
 			SortOrder:     p.sort_order,
 			CodeName:      p.code_name,

@@ -2,8 +2,11 @@ package cli
 
 import (
 	"context"
+	"fmt"
+	"io"
 
 	"charm.land/huh/v2/spinner"
+	"charm.land/lipgloss/v2"
 	"github.com/Paaswn/yoel/core"
 	"github.com/spf13/cobra"
 )
@@ -22,16 +25,55 @@ func newFetchCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			before, err := reg.GetAllProblems()
+			if err != nil {
+				return err
+			}
 			if isTTY(cmd) {
 				s := spinner.New().Title("Fetching problems...").Context(cmd.Context()).ActionWithErr(func(ctx context.Context) error {
 					return reg.UpdateAllProblems(ctx, session)
 				})
-				return s.Run()
+				err = s.Run()
 			} else {
-    			return reg.UpdateAllProblems(cmd.Context(), session)
-			
+				err = reg.UpdateAllProblems(cmd.Context(), session)
 			}
-			
+			if err != nil {
+				return err
+			}
+			after, err := reg.GetAllProblems()
+			if err != nil {
+				return err
+			}
+			return printFetchChanges(cmd.OutOrStdout(), before, after)
 		},
 	}
+}
+
+func printFetchChanges(w io.Writer, before, after []core.ProblemLite) error {
+	previous := make(map[int]core.ProblemLite, len(before))
+	for _, p := range before {
+		previous[p.ID] = p
+	}
+	green := lipgloss.NewStyle().Foreground(ColorGreen)
+	changed := false
+	for _, p := range after {
+		old, exists := previous[p.ID]
+		if exists && old == p {
+			continue
+		}
+		prefix := "+ added:"
+		if exists {
+			prefix = "~ updated:"
+		}
+		line := fmt.Sprintf("%s %s (%d) %s [score: %g%%]", prefix, p.CodeName, p.ID, p.PrettyName, p.BestScore)
+		if _, err := lipgloss.Fprintln(w, green.Render(line)); err != nil {
+			return err
+		}
+		changed = true
+	}
+	if !changed {
+		_, err := lipgloss.Fprintln(w, lipgloss.NewStyle().Foreground(lipgloss.Color("8")).Render("Already up to date."))
+		return err
+	}
+	return nil
 }

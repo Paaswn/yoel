@@ -213,7 +213,7 @@ func TestRegistryNewRegistryInvalidDirectory(t *testing.T) {
 func TestRegistryUpsert(t *testing.T) {
 	t.Run("insert", func(t *testing.T) {
 		r := newRegistryForTest(t)
-		p := ProblemLite{ID: 42, SortOrder: 3, BestScore: 80.5, CodeName: "arrays", PrettyName: "Array Problem"}
+		p := ProblemLite{ID: 42, HasAttachment: true, SortOrder: 3, BestScore: 80.5, CodeName: "arrays", PrettyName: "Array Problem"}
 		if err := r.Upsert(p); err != nil {
 			t.Fatal(err)
 		}
