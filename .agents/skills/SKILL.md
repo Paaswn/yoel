@@ -21,6 +21,7 @@ commit always start with tag following this list
 
 ## Workflow
 
+0. The most important workflow here is to limit what you about to do in a strict scope provided by the author. No adding tests if it isn't required. Keep the implementation as lean as possible so the author could audit your change. 
 1. Confirm the working directory is inside a Git repository with `git rev-parse --show-toplevel`. If it is not, report that no commit was created. Do not initialize a repository unless the user explicitly requests it.
 2. Read applicable repository instructions such as `AGENTS.md` before staging.
 3. Inspect `git status --short`, `git diff`, `git diff --cached`, and recent commit subjects. Identify exactly which paths belong to the current task.
