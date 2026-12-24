@@ -2,12 +2,6 @@
 
 yoel is a cli client for [Chula's Computer Engineering Grader](https://grader.nattee.net/) written in Go. It is one of my learning project alongside with [Falling sand simulation](https://github.com/Paaswn/sandfall-sim).
 
-> [!IMPORTANT]
->
-> ### LLM USAGE (v0.4.x and beyond)
->
-> There is no usage of LLM outside of ~~writing test cases~~, and graderapi package. Additionally, every part of yoel's source code that is written by Codex has its name as a co-author
-
 ## Installation
 
 ### Windows
@@ -74,3 +68,9 @@ Release builds can check and install the latest yoel release with:
 ```sh
 yoel update
 ```
+
+> [!IMPORTANT]
+>
+> ### LLM USAGE (v0.4.0 - Present)
+>
+> Codex wrote graderapi module, which I'm not quite good at. Any AI written part will have them as a contributor.
