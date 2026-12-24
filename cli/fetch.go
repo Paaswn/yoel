@@ -54,7 +54,7 @@ func printFetchChanges(w io.Writer, before, after []core.ProblemLite) error {
 	for _, p := range before {
 		previous[p.ID] = p
 	}
-	green := lipgloss.NewStyle().Foreground(ColorGreen)
+	style := lipgloss.NewStyle().Foreground(ColorGreen)
 	changed := false
 	for _, p := range after {
 		old, exists := previous[p.ID]
@@ -64,9 +64,10 @@ func printFetchChanges(w io.Writer, before, after []core.ProblemLite) error {
 		prefix := "+ added:"
 		if exists {
 			prefix = "~ updated:"
+			style = lipgloss.NewStyle().Foreground(lipgloss.Color("#26F7FD"))
 		}
 		line := fmt.Sprintf("%s %s (%d) %s [score: %g%%]", prefix, p.CodeName, p.ID, p.PrettyName, p.BestScore)
-		if _, err := lipgloss.Fprintln(w, green.Render(line)); err != nil {
+		if _, err := lipgloss.Fprintln(w, style.Render(line)); err != nil {
 			return err
 		}
 		changed = true
